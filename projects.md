@@ -25,6 +25,11 @@ Things I've built, researched, or contributed to — roughly ordered by how much
       <p class="proj-card-desc">A Mac writing assistant that rewrites your text in your voice, in the app you are already writing in. Private beta.</p>
     </div>
     <div class="proj-card">
+      <span class="proj-card-role">Founder</span>
+      <a href="https://listening-music.vercel.app" class="proj-card-name">Listening</a>
+      <p class="proj-card-desc">A self-hosted music library: import local files, connect Spotify playlists, and listen across devices. <a href="https://blog.ignaciobrasca.com/systems/2026/11/20/why-i-built-listening.html">Why I built it</a>.</p>
+    </div>
+    <div class="proj-card">
       <span class="proj-card-role">Head of Engineering</span>
       <a href="https://dualentry.com" class="proj-card-name">DualEntry</a>
       <p class="proj-card-desc">Financial infrastructure.</p>
