@@ -1,0 +1,31 @@
+# Posts with a future date stay hidden (future: false in _config.yml) until the
+# site is built again. This asks GitHub Pages for that build every morning when
+# a post is due. It looks two days back in case GitHub skips a scheduled run.
+name: Scheduled posts
+
+on:
+  schedule:
+    - cron: "17 11 * * *" # UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      FORCE: ${{ github.event_name == 'workflow_dispatch' }}
+    steps:
+      - name: Rebuild the site if a post is due
+        run: |
+          days="$(date -u +%F)|$(date -u -d '1 day ago' +%F)|$(date -u -d '2 days ago' +%F)"
+          posts=$(gh api "repos/$REPO/contents/_posts" --jq '.[].name')
+          if grep -E "^($days)-" <<< "$posts" || [ "$FORCE" = true ]; then
+            gh api -X POST "repos/$REPO/pages/builds"
+          else
+            echo "No post is due."
+          fi

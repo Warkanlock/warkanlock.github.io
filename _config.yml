@@ -30,6 +30,10 @@ github_username: Warkanlock
 # Build settings
 remote_theme: "jekyll/minima"
 
+# Hide posts until their date. GitHub Pages shows them by default.
+# .github/workflows/scheduled-posts.yml rebuilds the site on the day.
+future: false
+
 minima:
   social_links:
     - title: Github Profile
