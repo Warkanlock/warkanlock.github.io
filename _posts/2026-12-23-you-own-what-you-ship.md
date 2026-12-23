@@ -162,7 +162,7 @@ In my opinion, this is getting old. Dijkstra said it in 1972, in [The Humble Pro
 
 And he was talking about humans. Now the same agent writes the code and the tests, with the same blind spots in both, and we spend a lot of cycles running them to feel good about it.
 
-The alternative is formal verification: you write what must always be true, and a tool proves it. For example, let's say two agents are discussing a fix and we want them to stop at some point. In [Dafny](https://dafny.org/) it looks like this:
+The alternative is formal verification: you write what must always be true, and a tool proves it. For example, let's say two agents are discussing a fix and we want them to stop at some point. In [Dafny](https://dafny.org/), a programming language with a verifier inside, it looks like this:
 
 ```dafny
 method NextRound(round: nat, limit: nat) returns (next: nat, stop: bool)
@@ -183,10 +183,11 @@ The `ensures` lines are the promise: we never go over the limit. Dafny proves it
 Error: a postcondition could not be proved on this return path
 ```
 
-There are more of these around:
+Dafny is one of them. There are more around:
 
 - [Bend](https://github.com/bendlang/bend) lets you write the laws your program can't break, and asks for a proof every time the code is edited. It's young, and they say it themselves: expect bugs.
 - [Spock](https://github.com/leostera/spock), not the testing framework with the same name, checks a model of your system and can compare it later with the logs of a real run.
+- [Alloy](https://alloytools.org/) is a language to describe the design itself, before there is any code. You write what should hold, and its analyzer looks for a counterexample. It only searches up to a size you choose, so it's not a full proof.
 
 Of course, a proof is only as good as what you ask it to prove. Write the wrong promise and you will get a beautiful proof of the wrong thing. But I prefer to spend my time arguing about *what must be true* than reading thousands of generated lines.
 
