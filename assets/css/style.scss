@@ -226,6 +226,233 @@ pre {
   padding-top: 1.5rem;
 }
 
+/* ——— References at the end of a post ——— */
+#references,
+#useful-links {
+  counter-reset: reference;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+
+  ~ hr { display: none; }
+
+  /* Group names, such as "Building in modules:" */
+  ~ p {
+    margin: 28px 0 4px;
+    font-family: $mono;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  ~ ul,
+  ~ ol {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+  }
+
+  ~ ul > li,
+  ~ ol > li {
+    counter-increment: reference;
+    position: relative;
+    padding: 10px 0 10px 40px;
+    border-bottom: 1px solid var(--paper-3);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+
+    &:last-child { border-bottom: none; }
+
+    &::before {
+      content: counter(reference, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 13px;
+      font-family: $mono;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--red);
+    }
+
+    a {
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration-color: var(--rule);
+
+      &:hover {
+        color: var(--blue);
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+}
+
+.ref-source {
+  display: block;
+  font-family: $mono;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ——— Table of contents, built by assets/scripts/article.js ——— */
+.post-content > h1,
+.post-content > h2,
+.post-content > h3 {
+  scroll-margin-top: 72px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.toc) { scroll-behavior: smooth; }
+}
+
+.toc {
+  position: fixed;
+  z-index: 10;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease, visibility 0.2s;
+
+  &.is-visible {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+.toc-label {
+  font-family: $mono;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  li { margin: 0; }
+
+  a {
+    display: block;
+    border-left: 2px solid var(--rule);
+    padding: 5px 0 5px 14px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: var(--muted);
+    text-decoration: none;
+
+    &:hover { color: var(--ink); }
+
+    &[aria-current] {
+      border-left-color: var(--red);
+      color: var(--ink);
+      font-weight: 500;
+    }
+  }
+
+  .toc-sub a { padding-left: 28px; }
+}
+
+/* Wide screens: a column to the right of the text */
+@media (min-width: 1200px) {
+  .toc {
+    top: 96px;
+    left: calc(50% + 390px);
+    width: calc(50vw - 414px);
+    max-width: 240px;
+  }
+
+  .toc-toggle {
+    display: block;
+    padding: 0;
+    margin-bottom: 12px;
+    border: none;
+    background: none;
+    pointer-events: none;
+    visibility: inherit;
+  }
+
+  .toc-current { display: none; }
+  .toc-list { max-height: calc(100vh - 220px); }
+}
+
+/* Smaller screens: a bar at the top that opens the list */
+@media (max-width: 1199px) {
+  .toc {
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .toc-toggle {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 13px 50px;
+    border: none;
+    background: none;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+
+    &::after {
+      content: "+";
+      margin-left: auto;
+      font-family: $mono;
+      font-size: 15px;
+      line-height: 1;
+      color: var(--red);
+    }
+  }
+
+  .toc-current {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: $sans;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .toc-list {
+    display: none;
+    max-width: 700px;
+    max-height: 60vh;
+    margin: 0 auto;
+    padding: 4px 0 16px;
+
+    a {
+      padding-top: 9px;
+      padding-bottom: 9px;
+      font-size: 15px;
+    }
+  }
+
+  .toc.is-open {
+    .toc-list { display: block; }
+    .toc-toggle::after { content: "\2212"; }
+  }
+}
+
+@media (max-width: 800px) {
+  .toc-toggle { padding-left: 38px; padding-right: 38px; }
+  .toc-list { margin: 0 38px; }
+}
+
+@media print {
+  .toc { display: none; }
+}
+
 /* Post list on homepage */
 .post-list {
   h3 {
