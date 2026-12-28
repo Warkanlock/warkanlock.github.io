@@ -48,11 +48,11 @@ So, here I was with a lot of time for myself, after reading and moving and think
 
 At first it was a few minutes, then a whole half hour, and so on. I cycled from X.com to Instagram to LinkedIn, and then I figured out it was not enough, so I was jumping from YouTube on the TV, to X.com on the rowing machine while paused, and LinkedIn in the background, just to see what had been done in the past few hours that I needed to learn.
 
-The funny (and interesting) thing is that X.com knows about this right now, and it's probably the most important social media of our time when it comes to making us exhausted and violent for the sake of the algorithm. They know it, they ["encourage"](https://academic.oup.com/pnasnexus/article/4/3/pgaf062/8052060) this.
+The funny (and interesting) thing is that X.com knows about this right now, and it's probably the most important social media of our time when it comes to making us exhausted and [violent](https://academic.oup.com/pnasnexus/article/4/3/pgaf062/8052060) for the sake of the algorithm. They know it, they "encourage" this.
 
 I started to fear a collapse, an imminent societal collapse, and food missing, and having to learn because otherwise you will be out, and so on.
 
-Until one day, when I had to pass through Broadway, I went to 42nd Street, Times Square, and I looked… David Foster Wallace was more than right, but the most important thing is not being right, it's being stupidly (in the naive sense of the word) smart enough to figure this out and still not do anything. I had to take back control of me. People won't die now, nor in a few hours. People won't suffer if a job doesn't exist tomorrow. We will figure it out. As we always did.
+Until one day, when I had to pass through Broadway, I went to 42nd Street, Times Square, and I looked… [David Foster Wallace](https://fs.blog/david-foster-wallace-this-is-water/) was more than right, but the most important thing is not being right, it's being stupidly (in the naive sense of the word) smart enough to figure this out and still not do anything. I had to take back control of me. People won't die now, nor in a few hours. People won't suffer if a job doesn't exist tomorrow. We will figure it out. As we always did.
 
 So, I said stop. I talked with my wife and we agreed: it was too much information.
 
