@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Waiting for an API key"
+title: "We don’t need to wait for your keys"
 description: "How much of an integration can you write while you wait for API access? I built datathor to emulate the provider’s end of it."
 date: 2026-12-30 11:15:00 -0500
 author: "Ignacio Brasca"
