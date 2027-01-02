@@ -85,6 +85,11 @@ Things I've built, researched, or contributed to — roughly ordered by how much
       <span class="proj-card-name">asm2hack</span>
       <p class="proj-card-desc">Assembly to Hack machine code assembler.</p>
     </a>
+    <a href="https://blog.ignaciobrasca.com/senuelo/" class="proj-card proj-card--compact">
+      <span class="proj-card-tag">encryption</span>
+      <span class="proj-card-name">Señuelo</span>
+      <p class="proj-card-desc">Keeps secrets out of reports and queues by encrypting a field alongside decoys. Alpha.</p>
+    </a>
     <a href="https://github.com/Warkanlock/thinkerless" class="proj-card proj-card--compact">
       <span class="proj-card-tag">scalability</span>
       <span class="proj-card-name">Thinkerless</span>

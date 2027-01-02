@@ -1,0 +1,2 @@
+Sitemap: https://blog.ignaciobrasca.com/sitemap.xml
+Sitemap: https://blog.ignaciobrasca.com/senuelo/sitemap.xml
